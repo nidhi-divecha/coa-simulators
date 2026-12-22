@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>COA Simulators</title>
+<style>
+:root{--ink:#16191d;--paper:#fbfbf8;--mute:#5b6065;--soft:#f7e4dd;--red:#c23b22;--blue:#2b4c9b;--bsoft:#e3e8f4;--gold:#8a6410;--gsoft:#f3e8cc;--rule:#d9d8d1;color-scheme:light}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 "IBM Plex Sans","Segoe UI",system-ui,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:20px 18px 60px}
+header{border-top:5px solid var(--red);padding-top:14px}h1{font-size:30px;line-height:1.15;margin:0}header p{margin:6px 0 0;color:var(--mute);font-size:15px}
+nav{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:20px 0 24px}nav button{padding:9px 4px;line-height:1.25;font-size:14px}nav b{display:block;font-size:12px;font-weight:600}
+button,select,input{font:inherit;color:inherit}button{background:#fff;border:1.5px solid var(--ink);border-radius:3px;padding:8px 14px;cursor:pointer;min-height:44px}button[aria-pressed=true],button.go{background:var(--red);border-color:var(--red);color:#fff}nav button[aria-pressed=true]{background:var(--ink);border-color:var(--ink)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+section[hidden]{display:none}h2{font-size:25px;margin:0 0 4px;line-height:1.2}.lede{color:var(--mute);margin:0 0 18px}h3{font-size:18px;margin:26px 0 8px;color:var(--red)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:0 0 14px}label{display:block;font-size:14px;color:var(--mute)}input[type=text],input[type=number],select{display:block;border:1.5px solid var(--ink);background:#fff;padding:8px 10px;border-radius:3px;min-height:44px;max-width:100%}input[type=number]{width:110px}input[type=range]{width:100%;accent-color:var(--red);min-height:34px}
+.mono,table.m td{font-family:"IBM Plex Mono",Consolas,monospace}table{border-collapse:collapse}td,th{padding:7px 12px;text-align:left}th{font-size:14px;color:var(--red);border-bottom:2px solid var(--ink)}td{border-bottom:1px solid var(--rule)}.scroll{overflow-x:auto;max-width:100%}
+.say{background:var(--soft);padding:12px 16px;margin:16px 0;font-size:18px}.say.b{background:var(--bsoft)}.big{font-size:26px;font-weight:700}.hot{color:var(--red);font-weight:700}
+.bits{display:inline-flex;gap:3px;vertical-align:middle}.bits i{font:600 18px "IBM Plex Mono",Consolas,monospace;width:29px;height:35px;display:grid;place-items:center;border:1.5px solid var(--ink);background:#fff}.bits i:nth-child(4){margin-right:7px}.bits i.o{background:var(--ink);color:#fff}
+.pipe td,.pipe th{border:0;padding:2px;text-align:center;font-size:14px;min-width:54px}.pipe td:first-child{min-width:140px;text-align:left;font-size:15px;white-space:nowrap}.pipe span{display:block;padding:8px 2px;color:#fff;font-weight:600}.IF{background:var(--blue)}.ID{background:var(--gold)}.EX{background:var(--red)}.MEM{background:var(--mute)}.WB{background:var(--ink)}.pipe .stall{background:#ecebe5;color:var(--ink);border:1px dashed var(--mute)}.pipe .flush{background:var(--soft);color:var(--red);border:1px solid var(--red)}.hid{visibility:hidden}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:24px}.line{display:flex;align-items:center;gap:12px;margin:6px 0}.line b{width:64px;font-size:15px}.line span{flex:1;border:1.5px solid var(--ink);padding:9px 12px;background:#fff;font-family:"IBM Plex Mono",Consolas,monospace}.line span.h{background:var(--bsoft);border-color:var(--blue)}.line span.x{background:var(--soft);border-color:var(--red)}.set{border-left:4px solid var(--gold);padding-left:10px;margin:10px 0}
+.mem td.on{background:var(--bsoft);font-weight:700}.mem td.val{background:var(--soft);font-weight:700}
+.bar{display:flex;height:40px;margin:6px 0 14px;color:#fff;font-size:14px;font-weight:600}.bar div{display:grid;place-items:center;overflow:hidden;white-space:nowrap}
+.pix{display:grid;grid-template-columns:repeat(16,1fr);gap:2px;max-width:340px}.pix i{aspect-ratio:1;background:#77736a}.pix i.d{background:#f2c14b}
+footer{margin-top:44px;border-top:1px solid var(--rule);padding-top:12px;font-size:14px;color:var(--mute)}
+@media(max-width:640px){nav{grid-template-columns:repeat(3,1fr)}.cols{grid-template-columns:1fr}.bits i{width:23px;height:31px;font-size:16px}h1{font-size:25px}}
+</style></head><body><div class="wrap">
+<header><h1>COA Simulators</h1><p>Computer Organization and Architecture, F.Y. B.Tech. Prepared by Ms. Nidhi Divecha, Vidyavardhini's College of Engineering and Technology.</p></header>
+<nav id="nav" aria-label="Modules"></nav>
+
+<section id="s1"><h2>Number systems and 2's complement</h2><p class="lede">Type two numbers. See every step of the sum in 8 bits.</p>
+<div class="row"><div><label for="a1">First number</label><input id="a1" type="number" min="-128" max="127" value="17"></div><div><label for="op1">Do</label><select id="op1"><option value="-">subtract</option><option value="+">add</option></select></div><div><label for="b1">Second number</label><input id="b1" type="number" min="-128" max="127" value="25"></div></div><div id="o1"></div>
+<h3>Change a decimal number</h3><div class="row"><div><label for="c1">Decimal number (0 to 65535)</label><input id="c1" type="number" min="0" max="65535" value="45"></div></div><div id="o1b"></div></section>
+
+<section id="s2"><h2>Addressing modes</h2><p class="lede">The address field is 200. Find the operand yourself first. Then press Show answer.</p>
+<div class="row" id="modes"></div><div class="cols"><div><p>Instruction: <b class="mono" id="ins2"></b></p><p>Registers: <span class="mono">PC = 102, XR = 5, R1 = 400</span></p><button class="go" id="show2">Show answer</button><div id="o2" aria-live="polite"></div></div><div class="scroll"><table class="m mem" id="mem2"></table></div></div></section>
+
+<section id="s3"><h2>Pipeline and hazards</h2><p class="lede">Choose a program. Turn forwarding on or off. Watch the stalls.</p>
+<div class="row"><div><label for="p3">Program</label><select id="p3"></select></div><button id="f3" aria-pressed="false">Forwarding: OFF</button><button class="go" id="n3">Next cycle</button><button id="a3">Show all</button><button id="r3">Start again</button></div>
+<div class="scroll"><table class="pipe" id="t3"></table></div><div id="o3" aria-live="polite"></div></section>
+
+<section id="s4"><h2>Cache mapping</h2><p class="lede">The cache has 4 lines and is empty. The CPU asks for the blocks in your list, one by one.</p>
+<div class="row"><div><label for="q4">Block numbers</label><input id="q4" type="text" value="0, 4, 0, 4" inputmode="text"></div><div><label for="m4">Mapping</label><select id="m4"><option value="1">Direct</option><option value="2">2-way set-associative</option><option value="4">Fully associative</option></select></div><button class="go" id="n4">Next block</button><button id="r4">Start again</button></div>
+<div class="cols"><div id="c4"></div><div class="scroll"><table id="t4"></table></div></div><div id="o4" aria-live="polite"></div></section>
+
+<section id="s5"><h2>Amdahl's law</h2><p class="lede">Move the two sliders. See why many cores do not always help.</p>
+<label for="f5">Parallel part of the program: <b class="hot" id="fv5"></b></label><input id="f5" type="range" min="0" max="100" value="90"><label for="k5">Number of cores: <b class="hot" id="nv5"></b></label><input id="k5" type="range" min="0" max="10" value="2">
+<div id="o5"></div></section>
+
+<section id="s6"><h2>CPU and GPU: brighten a photo</h2><p class="lede">The photo has 256 pixels. Each core can brighten one pixel in one step.</p>
+<div class="row"><div><label for="u6">CPU cores</label><select id="u6"><option>1</option><option selected>4</option><option>8</option></select></div><div><label for="g6">GPU cores</label><select id="g6"><option>16</option><option selected>64</option><option>256</option></select></div><div><label for="y6">Steps to copy data to and from the GPU</label><select id="y6"><option>0</option><option selected>8</option><option>40</option><option>80</option></select></div><button class="go" id="n6">Start</button></div>
+<div class="cols"><div><h3 id="hu6"></h3><div class="pix" id="xu6"></div></div><div><h3 id="hg6"></h3><div class="pix" id="xg6"></div></div></div><div id="o6" aria-live="polite"></div></section>
+<footer>Every simulator uses the same numbers as the class slides, so you can check your notebook answers here.</footer></div>
+<script>
+const $=i=>document.getElementById(i),bin=(v,n=8)=>(v&(2**n-1)).toString(2).padStart(n,'0'),bits=(b,c='')=>`<span class="bits">${[...b].map(x=>`<i class="${x==='1'?'o':''}">${x}</i>`).join('')}</span>`;
+const minus=v=>String(v).replace('-','\u2212');
+/* menu */
+const TABS=['Numbers','Addressing','Pipeline','Cache','Amdahl','CPU vs GPU'];
+function open_(k){TABS.forEach((_,i)=>{$('s'+(i+1)).hidden=i+1!==k;$('nav').children[i].setAttribute('aria-pressed',i+1===k)})}
+TABS.forEach((t,i)=>{const b=document.createElement('button');b.innerHTML=`<b>Module ${i+1}</b>${t}`;b.onclick=()=>open_(i+1);$('nav').append(b)});
+/* 1 */
+function one(){const a=+$('a1').value,b=+$('b1').value,sub=$('op1').value==='-',ok=v=>Number.isInteger(v)&&v>=-128&&v<=127;if(!ok(a)||!ok(b)||$('a1').value===''||$('b1').value===''){$('o1').innerHTML='<p class="say">Use whole numbers from \u2212128 to 127.</p>';return}
+const R=[[minus(a),bin(a)],[minus(b),bin(b)]];let second=b&255;if(sub){R.push(['flip every bit of '+minus(b),bin(~b)]);second=((~b)&255)+1&255;R.push(['add 1',bin(second)])}
+const raw=(a&255)+second,res=raw&255,val=res>127?res-256:res,truth=sub?a-b:a+b;R.push(['add the two numbers',bin(res),1]);
+$('o1').innerHTML='<div class="scroll"><table>'+R.map(r=>`<tr><td class="${r[2]?'hot':''}">${r[0]}</td><td>${bits(r[1])}</td></tr>`).join('')+`</table></div><p class="say">${raw>255?'Drop the carry. ':''}${res>127?'The first bit is 1, so the answer is negative. ':'The first bit is 0, so the answer is not negative. '}Answer: <b>${minus(val)}</b>. ${val===truth?'Correct.':`But the real answer is ${minus(truth)}. It does not fit in 8 bits. This is <b>overflow</b>.`}</p>`}
+function conv(){const v=+$('c1').value;if($('c1').value===''||!Number.isInteger(v)||v<0||v>65535){$('o1b').innerHTML='<p class="say">Use a whole number from 0 to 65535.</p>';return}let x=v,R=[];do{R.push([x,x>>1,x&1]);x>>=1}while(x);
+$('o1b').innerHTML=`<p class="say b">Binary <b class="mono">${v.toString(2)}</b> &nbsp; Octal <b class="mono">${v.toString(8)}</b> &nbsp; Hex <b class="mono">${v.toString(16).toUpperCase()}</b></p><div class="scroll"><table class="m"><tr><th>Divide</th><th>Quotient</th><th>Remainder</th></tr>${R.map(r=>`<tr><td>${r[0]} \u00f7 2</td><td>${r[1]}</td><td class="hot">${r[2]}</td></tr>`).join('')}</table></div><p>Read the remainders from the last to the first.</p>`}
+['a1','b1','op1'].forEach(i=>$(i).oninput=one);$('c1').oninput=conv;
+/* 2 */
+const MEM={200:300,201:17,205:60,300:75,302:90,400:25,401:17,402:60},A=200,PC=102,XR=5,R1=400;
+const MODES=[['Immediate','MOV #200',null,A,0,'The operand is in the instruction itself.'],['Register','MOV R1',null,R1,0,'The operand is in register R1.'],['Direct','LOAD 200',A,MEM[A],1,'EA = address field = 200.'],['Indirect','LOAD (200)',MEM[A],MEM[MEM[A]],2,'Address 200 holds 300. So EA = 300.'],['Register indirect','LOAD (R1)',R1,MEM[R1],1,'R1 holds the address. So EA = 400.'],['Indexed','LOAD 200(XR)',A+XR,MEM[A+XR],1,'EA = 200 + XR = 200 + 5 = 205.'],['Relative','LOAD 200, relative to PC',PC+A,MEM[PC+A],1,'EA = PC + 200 = 102 + 200 = 302.']];let md=2;
+function two(show){const q=MODES[md];$('ins2').textContent=q[1];[...$('modes').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===md));$('mem2').innerHTML='<tr><th>Address</th><th>Value</th></tr>'+Object.entries(MEM).map(([k,v])=>`<tr><td class="${show&&q[0]==='Indirect'&&+k===A?'on':''}">${k}</td><td class="${show&&+k===q[2]?'val':show&&q[0]==='Indirect'&&+k===A?'on':''}">${v}</td></tr>`).join('');
+$('o2').innerHTML=show?`<p class="say">${q[5]}<br>Operand = <b class="big">${q[3]}</b><br>Visits to data memory: ${q[4]}</p>`:''}
+MODES.forEach((q,i)=>{const b=document.createElement('button');b.textContent=q[0];b.onclick=()=>{md=i;two()};$('modes').append(b)});$('show2').onclick=()=>two(true);
+/* 3: WB writes in the first half of a cycle and ID reads in the second half */
+const PR=[['ADD then SUB (data hazard)',[['ADD R3, R1, R2','R3',[]],['SUB R5, R3, R4','R5',['R3']]]],['LOAD then SUB',[['LOAD R3, 200','R3',[],'L'],['SUB R5, R3, R4','R5',['R3']]]],['No hazard',[['ADD R1, R2, R3','R1',[]],['SUB R4, R5, R6','R4',[]],['AND R7, R8, R9','R7',[]]]],['Class problem: LOAD, ADD, SUB',[['LOAD R1, 200','R1',[],'L'],['ADD R3, R1, R2','R3',['R1']],['SUB R5, R3, R4','R5',['R3']]]],['Jump is taken (control hazard)',[['JNZ 500','',[],'J'],['at 500','',[]]]]];
+PR.forEach((p,i)=>$('p3').add(new Option(p[0],i)));let fw=false,cy=1;
+function pipe(P,F){const T=[];P.forEach((q,i)=>{const p=T[i-1];let I=p?Math.max(p.I+1,p.D):1;if(p&&P[i-1][3]==='J')I=p.E+1;let D=Math.max(I+1,p?p.E:0),E;const src=P.slice(0,i).map((x,j)=>[x,T[j]]).filter(([x])=>q[2].includes(x[1]));if(!F)src.forEach(([,t])=>D=Math.max(D,t.E+2));E=Math.max(D+1,p?p.E+1:0);if(F)src.forEach(([x,t])=>E=Math.max(E,t.E+(x[3]==='L'?2:1)));T.push({I,D,E})});return T}
+const cells=t=>{const c={};c[t.I]='IF';for(let k=t.I+1;k<t.D;k++)c[k]='stall';c[t.D]='ID';for(let k=t.D+1;k<t.E;k++)c[k]='stall';c[t.E]='EX';c[t.E+1]='MEM';c[t.E+2]='WB';return c};
+function three(){const P=PR[$('p3').value][1],T=pipe(P,fw),end=Math.max(...T.map(t=>t.E+2)),rows=P.map((q,i)=>[q[0],cells(T[i])]);if(P[0][3]==='J')rows.splice(1,0,['next 1',{2:'IF',3:'ID',4:'flush'}],['next 2',{3:'IF',4:'flush'}]);cy=Math.min(cy,end);
+$('t3').innerHTML='<tr><th>Clock cycle</th>'+Array.from({length:end},(_,i)=>`<th>${i+1}</th>`).join('')+'</tr>'+rows.map(r=>`<tr><td class="mono">${r[0]}</td>${Array.from({length:end},(_,i)=>{const c=r[1][i+1];return `<td>${c?`<span class="${c}${i+1>cy?' hid':''}">${c}</span>`:''}</td>`}).join('')}</tr>`).join('');
+const n=P.length,st=end-(5+n-1),e2=Math.max(...pipe(P,!fw).map(t=>t.E+2));$('f3').textContent='Forwarding: '+(fw?'ON':'OFF');$('f3').setAttribute('aria-pressed',fw);
+$('o3').innerHTML=cy<end?`<p class="say b">Cycle ${cy}. What happens in the next cycle? Guess, then press Next cycle.</p>`:`<p class="say">Total: <b>${end} cycles</b> for ${n} instructions. ${P[0][3]==='J'?'Two wrong instructions were removed, so 2 cycles are lost. Forwarding does not help here.':`Stall cycles: <b>${st}</b>. With forwarding ${fw?'OFF':'ON'} it takes ${e2} cycles.`}</p>`;return end}
+$('p3').onchange=()=>{cy=1;three()};$('f3').onclick=()=>{fw=!fw;cy=1;three()};$('n3').onclick=()=>{cy++;three()};$('a3').onclick=()=>{cy=99;three()};$('r3').onclick=()=>{cy=1;three()};
+/* 4 */
+let i4=0,L4,log4;function seq(){return ($('q4').value.match(/\d+/g)||[]).map(Number).slice(0,20)}
+function reset4(){i4=0;log4=[];L4=[null,null,null,null].map(()=>({b:null,t:-1}));four()}
+function step4(){const Q=seq();if(i4>=Q.length)return;const b=Q[i4],w=+$('m4').value,S=4/w,s=b%S,ix=Array.from({length:w},(_,k)=>s*w+k);let k=ix.find(j=>L4[j].b===b),hit=k!==undefined;if(!hit)k=ix.find(j=>L4[j].b===null)??ix.reduce((p,j)=>L4[j].t<L4[p].t?j:p);const old=hit?null:L4[k].b;L4[k]={b,t:i4};log4.push([b,w===1?`${b} mod 4 = line ${s}`:w===2?`${b} mod 2 = set ${s}`:'any line',hit,old,k]);i4++;four()}
+function four(){const w=+$('m4').value,S=4/w,Q=seq(),l=log4[log4.length-1];let h='';for(let s=0;s<S;s++){h+=w===2?`<div class="set"><b>Set ${s}</b>`:'';for(let k=0;k<w;k++){const j=s*w+k;h+=`<div class="line"><b>Line ${j}</b><span class="${l&&l[4]===j?(l[2]?'h':'x'):''}">${L4[j].b===null?'empty':'block '+L4[j].b}</span></div>`}h+=w===2?'</div>':''}$('c4').innerHTML=h;
+$('t4').innerHTML='<tr><th>Block</th><th>Where</th><th>Result</th></tr>'+log4.map(r=>`<tr><td class="mono">${r[0]}</td><td>${r[1]}</td><td class="${r[2]?'':'hot'}">${r[2]?'Hit':'Miss'}${r[3]!==null?`, block ${r[3]} goes out`:''}</td></tr>`).join('');const H=log4.filter(r=>r[2]).length;
+$('o4').innerHTML=!Q.length?'<p class="say">Type block numbers with commas, for example 2, 6, 2, 6, 3.</p>':i4>=Q.length?`<p class="say">Hits: <b>${H}</b>, misses: <b>${Q.length-H}</b>. Hit ratio = ${H} / ${Q.length} = <b>${(H/Q.length).toFixed(2)}</b>. Now try another mapping.</p>`:`<p class="say b">Next block: <b>${Q[i4]}</b>. Hit or miss? Guess first.${w>1?' If there is no free line, the least recently used block goes out.':''}</p>`}
+$('n4').onclick=step4;$('r4').onclick=reset4;$('m4').onchange=reset4;$('q4').oninput=reset4;
+/* 5 */
+function five(){const f=$('f5').value/100,N=2**$('k5').value,sp=n=>1/((1-f)+f/n),s=sp(N),T=100*((1-f)+f/N),C=[1,2,4,8,16,64,256,1024],mx=f<1?1/(1-f):Infinity,top=Math.max(2,Math.min(mx,1024)),X=n=>40+Math.log2(n)*56,Y=v=>210-180*v/top;$('fv5').textContent=$('f5').value+'%';$('nv5').textContent=N;
+const pts=Array.from({length:101},(_,i)=>{const n=2**(i/10);return `${X(n).toFixed(1)},${Y(sp(n)).toFixed(1)}`}).join(' ');
+$('o5').innerHTML=`<p class="say">Speedup = 1 / ((1 \u2212 ${f}) + ${f} / ${N}) = <b class="big">${s.toFixed(2)}</b><br>Highest possible speedup = ${f<1?mx.toFixed(2):'no limit'}</p><h3>Time taken by a 100 second program</h3><label>1 core: 100 s</label><div class="bar"><div style="width:${100-100*f}%;background:var(--red)">${f<=.9?'serial':''}</div><div style="width:${100*f}%;background:var(--blue)">${f>=.12?'parallel':''}</div></div><label>${N} cores: ${T.toFixed(1)} s</label><div class="bar"><div style="width:${100-100*f}%;background:var(--red)">${f<=.9?'serial':''}</div><div style="width:${100*f/N}%;background:var(--blue)">${f/N>=.12?'parallel':''}</div></div>
+<h3>Speedup and number of cores</h3><svg viewBox="0 0 620 245" style="width:100%;max-width:620px" role="img" aria-label="Speedup curve"><path d="M40 20V210H605" fill="none" stroke="#16191d" stroke-width="2"/>${f<1&&mx<=1024?`<path d="M40 ${Y(mx)}H605" stroke="#c23b22" stroke-dasharray="6 5"/><text x="600" y="${Math.max(14,Y(mx)-6)}" text-anchor="end" font-size="14" fill="#c23b22">limit ${mx.toFixed(1)}</text>`:''}<polyline points="${pts}" fill="none" stroke="#2b4c9b" stroke-width="4"/><circle cx="${X(N)}" cy="${Y(s)}" r="8" fill="#c23b22"/>${[1,4,16,64,256,1024].map(n=>`<text x="${X(n)}" y="230" text-anchor="middle" font-size="14" fill="#5b6065">${n}</text>`).join('')}<text x="8" y="${Y(top)+5}" font-size="14" fill="#5b6065">${top>=100?Math.round(top):top.toFixed(1)}</text></svg>
+<div class="scroll"><table class="m"><tr><th>Cores</th>${C.map(n=>`<th>${n}</th>`).join('')}</tr><tr><td>Speedup</td>${C.map(n=>`<td class="${n===N?'hot':''}">${sp(n).toFixed(2)}</td>`).join('')}</tr></table></div>`}
+$('f5').oninput=$('k5').oninput=five;
+/* 6 */
+let tm;function six(t=0){const u=+$('u6').value,g=+$('g6').value,y=+$('y6').value,cu=256/u,cg=256/g,du=Math.min(256,t*u),dg=Math.min(256,Math.max(0,t-y/2)*g),fg=cg+y,dots=n=>Array.from({length:256},(_,i)=>`<i class="${i<n?'d':''}"></i>`).join('');$('hu6').textContent=`CPU with ${u} core${u>1?'s':''}: step ${Math.min(t,cu)} of ${cu}`;$('hg6').textContent=`GPU with ${g} cores: step ${Math.min(t,fg)} of ${fg}`;$('xu6').innerHTML=dots(du);$('xg6').innerHTML=dots(dg);
+const done=t>=Math.max(cu,fg);$('o6').innerHTML=done?`<p class="say">CPU: 256 / ${u} = <b>${cu} steps</b>. GPU: 256 / ${g} = ${cg}, and ${y} for copying = <b>${fg} steps</b>. ${fg<cu?`The GPU is ${(cu/fg).toFixed(1)} times faster.`:fg===cu?'Both take the same time.':'The GPU is slower here, because copying takes too long for this small job.'}</p>`:`<p class="say b">${t?'Working. Half of the copying is done before the GPU starts, and half after it ends.':'Which one will finish first? Guess, then press Start.'}</p>`;return done}
+$('n6').onclick=()=>{clearInterval(tm);let t=0;six(0);tm=setInterval(()=>{t++;if(six(t))clearInterval(tm)},matchMedia('(prefers-reduced-motion: reduce)').matches?20:180)};['u6','g6','y6'].forEach(i=>$(i).onchange=()=>{clearInterval(tm);six()});
+one();conv();two();three();reset4();five();six();const h=+location.hash.slice(1);open_(h>=1&&h<=6?h:1);
+</script></body></html>
